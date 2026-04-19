@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeCare Clinic | Compassionate Healthcare You Can Trust</title>
+  <meta name="description" content="LifeCare Clinic offers expert medical care with compassion. General medicine, specialist consultations, diagnostics, and more — all under one roof."/>
+  <meta name="keywords" content="clinic, doctor, healthcare, medical, consultation, specialist, diagnostics, general physician, near me"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage: #4a7c59;
+      --sage-light: #6aab7a;
+      --sage-pale: #e8f5ec;
+      --cream: #fdf9f3;
+      --warm: #f5ede0;
+      --gold: #c9923a;
+      --gold-light: #e8b96a;
+      --charcoal: #1e2a24;
+      --mid: #4d5e55;
+      --soft: #8fa396;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      background: rgba(253,249,243,0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(74,124,89,0.12);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 70px;
+      animation: fadeDown 0.8s ease both;
+    }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--sage);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 38px; height: 38px; min-width: 38px;
+      background: linear-gradient(135deg, var(--sage), var(--sage-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.1rem; font-weight: 700;
+    }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      color: var(--mid); transition: color 0.2s;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--sage); }
+
+    .nav-cta {
+      background: var(--sage); color: white;
+      padding: 10px 22px; border-radius: 8px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-cta:hover { background: var(--sage-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 110px 5vw 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:'';
+      position: absolute; top: -80px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(106,171,122,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-pale); color: var(--sage);
+      padding: 7px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-badge::before {
+      content:''; width:7px; height:7px; border-radius:50%;
+      background: var(--sage-light); display:block; flex-shrink:0;
+      animation: blink 1.8s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700; line-height: 1.18;
+      color: var(--charcoal);
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--sage);
+    }
+
+    .hero-desc {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--mid); max-width: 480px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.65s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sage), var(--sage-light));
+      color: white; padding: 13px 28px; border-radius: 10px;
+      font-size: 0.93rem; font-weight: 600; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(74,124,89,0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(74,124,89,0.38); }
+
+    .btn-secondary {
+      border: 1.5px solid rgba(74,124,89,0.35);
+      color: var(--sage); padding: 13px 24px; border-radius: 10px;
+      font-size: 0.93rem; font-weight: 600; text-decoration: none;
+      background: white;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { border-color: var(--sage); background: var(--sage-pale); }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 44px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.8s ease both;
+    }
+    .stat { text-align: left; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 700; color: var(--sage);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--soft); margin-top: 4px; }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative; z-index: 2;
+      animation: fadeUp 0.9s 0.4s ease both;
+    }
+    .hero-visual-inner {
+      position: relative;
+      padding: 24px 0 60px 24px; /* space for floating pills */
+    }
+    .hero-card-main {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(30,42,36,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--sage), var(--gold));
+    }
+
+    .card-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+    }
+    .card-avatar {
+      width: 52px; height: 52px; min-width: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-pale), var(--sage));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .card-name { font-weight: 600; color: var(--charcoal); font-size: 0.95rem; }
+    .card-role { font-size: 0.78rem; color: var(--soft); margin-top: 2px; }
+
+    .vitals-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .vital {
+      background: var(--sage-pale); border-radius: 12px; padding: 14px;
+    }
+    .vital-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--sage);
+      line-height: 1;
+    }
+    .vital-label { font-size: 0.72rem; color: var(--mid); margin-top: 4px; }
+
+    .card-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff8ed; color: var(--gold); border-radius: 6px;
+      padding: 6px 12px; font-size: 0.78rem; font-weight: 600;
+      margin-top: 16px;
+    }
+
+    /* Floating pills — positioned relative to hero-visual-inner */
+    .float-pill {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      padding: 9px 16px;
+      box-shadow: 0 8px 28px rgba(30,42,36,0.14);
+      font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .float-pill.p1 {
+      top: 0px;
+      right: 0px;
+      color: var(--sage);
+    }
+    .float-pill.p2 {
+      bottom: 0px;
+      left: 0px;
+      color: var(--gold);
+    }
+    .pill-dot { width:8px; height:8px; min-width:8px; border-radius:50%; }
+    .pill-dot.green { background: var(--sage-light); }
+    .pill-dot.gold { background: var(--gold-light); }
+
+    /* ─── SECTIONS ─────────────────────────────────── */
+    section { padding: 90px 5vw; }
+
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--sage); font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--charcoal); line-height: 1.25;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .section-sub {
+      color: var(--mid); font-size: 0.97rem; margin-top: 14px;
+      max-width: 560px; margin-left: auto; margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ─── SERVICES ─────────────────────────────────── */
+    .services-bg { background: white; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      border-radius: 18px;
+      padding: 30px 26px;
+      cursor: default;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+      border: 1.5px solid transparent;
+      display: flex; flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(30,42,36,0.1);
+    }
+    .service-card.c1 { background: var(--sage-pale); border-color: rgba(74,124,89,0.18); }
+    .service-card.c2 { background: #fff8ed; border-color: rgba(201,146,58,0.18); }
+    .service-card.c3 { background: #edf3ff; border-color: rgba(74,100,180,0.18); }
+    .service-card.c4 { background: #fef0f0; border-color: rgba(200,80,80,0.18); }
+    .service-card.c5 { background: #f0f5ff; border-color: rgba(80,120,200,0.18); }
+    .service-card.c6 { background: #f5f0ff; border-color: rgba(120,80,200,0.18); }
+
+    .svc-icon {
+      font-size: 2rem; margin-bottom: 14px; display: block; line-height: 1;
+    }
+    .svc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--charcoal); margin-bottom: 10px;
+    }
+    .svc-desc {
+      font-size: 0.87rem; line-height: 1.68; color: var(--mid);
+      flex: 1;
+    }
+
+    /* ─── WHY US ─────────────────────────────────── */
+    .why-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .why-left { min-width: 0; }
+    .why-list { display: flex; flex-direction: column; gap: 16px; }
+    .why-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px; border-radius: 14px;
+      background: white;
+      box-shadow: 0 2px 12px rgba(30,42,36,0.05);
+      transition: box-shadow 0.25s;
+    }
+    .why-item:hover { box-shadow: 0 8px 28px rgba(30,42,36,0.1); }
+    .why-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      border-radius: 12px;
+      background: var(--sage-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .why-content { min-width: 0; }
+    .why-title { font-weight: 600; color: var(--charcoal); margin-bottom: 4px; font-size: 0.95rem; }
+    .why-desc { font-size: 0.84rem; line-height: 1.62; color: var(--mid); }
+
+    .why-visual { min-width: 0; }
+    .why-bg-card {
+      background: linear-gradient(145deg, var(--sage), #2d5e3e);
+      border-radius: 24px; padding: 40px 36px;
+      color: white; position: relative; overflow: hidden;
+    }
+    .why-bg-card::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .why-bg-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; margin-bottom: 12px; line-height: 1.3;
+    }
+    .why-bg-card > p { font-size: 0.88rem; opacity: 0.85; line-height: 1.68; }
+
+    .hours-grid {
+      margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .hour-item {
+      background: rgba(255,255,255,0.13);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .hour-day { font-size: 0.75rem; opacity: 0.72; margin-bottom: 4px; }
+    .hour-time { font-weight: 600; font-size: 0.88rem; }
+
+    .why-cta { margin-top: 24px; }
+
+    /* ─── TEAM ─────────────────────────────────────── */
+    .team-bg { background: var(--warm); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    }
+    .team-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      display: flex; flex-direction: column;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(30,42,36,0.12); }
+    .team-avatar {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.6rem; flex-shrink: 0;
+    }
+    .team-card:nth-child(1) .team-avatar { background: linear-gradient(145deg, #e8f5ec, #c8e6cf); }
+    .team-card:nth-child(2) .team-avatar { background: linear-gradient(145deg, #fff8ed, #ffe0b2); }
+    .team-card:nth-child(3) .team-avatar { background: linear-gradient(145deg, #edf3ff, #c5cae9); }
+    .team-card:nth-child(4) .team-avatar { background: linear-gradient(145deg, #fef0f0, #ffccbc); }
+    .team-info { padding: 18px 16px 22px; flex: 1; }
+    .team-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--charcoal); margin-bottom: 5px; line-height: 1.3; }
+    .team-spec { font-size: 0.8rem; color: var(--sage); font-weight: 600; margin-bottom: 6px; }
+    .team-qual { font-size: 0.75rem; color: var(--soft); line-height: 1.4; }
+
+    /* ─── TESTIMONIALS ──────────────────────────────── */
+    .test-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .test-card {
+      background: white; border-radius: 18px; padding: 28px;
+      box-shadow: 0 4px 20px rgba(30,42,36,0.06);
+      display: flex; flex-direction: column;
+    }
+    .test-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; line-height: 0.9;
+      color: var(--sage-light); margin-bottom: 10px;
+    }
+    .test-text {
+      font-size: 0.88rem; line-height: 1.72; color: var(--mid);
+      margin-bottom: 20px; flex: 1;
+    }
+    .test-author { display: flex; gap: 12px; align-items: center; margin-top: auto; }
+    .test-ava {
+      width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+      background: var(--sage-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .test-name { font-weight: 600; font-size: 0.87rem; color: var(--charcoal); }
+    .test-stars { font-size: 0.72rem; color: var(--gold); letter-spacing: 1px; margin-top: 2px; }
+
+    /* ─── CONTACT / APPOINTMENT ─────────────────────── */
+    .appt-bg { background: var(--charcoal); }
+    .appt-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .appt-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: white; line-height: 1.2; margin-bottom: 16px;
+    }
+    .appt-text h2 em { font-style: italic; color: var(--sage-light); }
+    .appt-text > p { color: rgba(255,255,255,0.65); line-height: 1.72; margin-bottom: 30px; font-size: 0.95rem; }
+    .appt-contact { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-label { font-size: 0.73rem; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+    .contact-val { color: white; font-weight: 500; font-size: 0.9rem; }
+
+    /* Form */
+    .appt-form {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 32px;
+    }
+    .appt-form h3 {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 22px;
+      line-height: 1.3;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      color: rgba(255,255,255,0.6); margin-bottom: 7px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 9px; padding: 11px 13px;
+      color: white; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage-light); background: rgba(255,255,255,0.12);
+    }
+    .form-group select option { background: #1e2a24; color: white; }
+    .form-group textarea { resize: vertical; min-height: 88px; }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--sage), var(--sage-light));
+      border: none; color: white; padding: 14px;
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: #111b15; color: rgba(255,255,255,0.55);
+      padding: 50px 5vw 28px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+      align-items: start;
+    }
+    .footer-brand .logo { color: white; }
+    .footer-tagline { font-size: 0.82rem; margin-top: 10px; color: rgba(255,255,255,0.4); max-width: 220px; line-height: 1.6; }
+    .footer-links h4 { color: white; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--sage-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 0.77rem;
+    }
+    .footer-note { color: rgba(255,255,255,0.3); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ───────────────────────────────── */
+
+    /* Large tablets / small laptops */
+    @media (max-width: 1100px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .test-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tablets */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        text-align: center;
+      }
+      .hero-text { display: flex; flex-direction: column; align-items: center; }
+      .hero-desc { text-align: left; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+
+      .why-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .why-left .section-header { text-align: center; }
+      .why-left .section-sub { margin-left: auto; margin-right: auto; }
+
+      .appt-wrap { grid-template-columns: 1fr; gap: 44px; }
+      .form-row { grid-template-columns: 1fr 1fr; }
+
+      .nav-links { display: none; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      section { padding: 64px 5vw; }
+
+      .hero { padding: 90px 5vw 50px; }
+      .hero h1 { font-size: 2rem; }
+      .hero-actions { flex-direction: column; align-items: center; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .hero-stats { gap: 24px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .test-grid { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+
+      .appt-form { padding: 24px 20px; }
+
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 380px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">L</div>
+    LifeCare Clinic
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#appointment">Contact</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge">Trusted Healthcare Since 2005</div>
+    <h1>Your Health,<br/>Our <em>Deepest</em><br/>Commitment</h1>
+    <p class="hero-desc">
+      At LifeCare Clinic, we combine modern medicine with genuine compassion — providing expert care for every patient, every visit, every day.
+    </p>
+    <div class="hero-actions">
+      <a href="#appointment" class="btn-primary">📅 Book an Appointment</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">15,000+</div>
+        <div class="stat-label">Patients Treated</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Specialist Doctors</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="float-pill p1">
+        <span class="pill-dot green"></span> Clinic Open Today
+      </div>
+      <div class="hero-card-main">
+        <div class="card-header">
+          <div class="card-avatar">🩺</div>
+          <div>
+            <div class="card-name">Dr. Aisha Sharma, MD</div>
+            <div class="card-role">Senior Physician · 18 yrs experience</div>
+          </div>
+        </div>
+        <div class="vitals-grid">
+          <div class="vital">
+            <div class="vital-value">98.6°</div>
+            <div class="vital-label">Normal Body Temp</div>
+          </div>
+          <div class="vital">
+            <div class="vital-value">120/80</div>
+            <div class="vital-label">Healthy BP Range</div>
+          </div>
+          <div class="vital">
+            <div class="vital-value">72 bpm</div>
+            <div class="vital-label">Resting Heart Rate</div>
+          </div>
+          <div class="vital">
+            <div class="vital-value">99%</div>
+            <div class="vital-label">SpO₂ Saturation</div>
+          </div>
+        </div>
+        <div class="card-tag">⭐ 4.9/5 Patient Satisfaction</div>
+      </div>
+      <div class="float-pill p2">
+        <span class="pill-dot gold"></span> Same-day Slots Available
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What We Offer</span>
+    <h2 class="section-title">Comprehensive <em>Medical Services</em></h2>
+    <p class="section-sub">From routine check-ups to specialist consultations, we offer a full spectrum of healthcare under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card c1 reveal">
+      <span class="svc-icon">🏥</span>
+      <div class="svc-name">General Medicine</div>
+      <p class="svc-desc">Comprehensive consultations for everyday health concerns, chronic conditions, fever, infections, and preventive care by experienced physicians.</p>
+    </div>
+    <div class="service-card c2 reveal">
+      <span class="svc-icon">🔬</span>
+      <div class="svc-name">Diagnostics & Lab</div>
+      <p class="svc-desc">In-house pathology, blood tests, urine analysis, ECG, X-ray, and rapid diagnostic services with fast and accurate results.</p>
+    </div>
+    <div class="service-card c3 reveal">
+      <span class="svc-icon">❤️</span>
+      <div class="svc-name">Cardiology</div>
+      <p class="svc-desc">Heart health assessments, ECG evaluation, blood pressure management, and expert cardiology consultations for all age groups.</p>
+    </div>
+    <div class="service-card c4 reveal">
+      <span class="svc-icon">🧒</span>
+      <div class="svc-name">Pediatric Care</div>
+      <p class="svc-desc">Dedicated child-friendly care including vaccinations, growth monitoring, developmental assessments, and treatment of childhood illnesses.</p>
+    </div>
+    <div class="service-card c5 reveal">
+      <span class="svc-icon">🦷</span>
+      <div class="svc-name">Dental Services</div>
+      <p class="svc-desc">Complete dental solutions including cleaning, fillings, extractions, orthodontic guidance, and routine oral health check-ups.</p>
+    </div>
+    <div class="service-card c6 reveal">
+      <span class="svc-icon">🧠</span>
+      <div class="svc-name">Mental Wellness</div>
+      <p class="svc-desc">Confidential counselling and mental health support for stress, anxiety, and emotional wellbeing in a safe, non-judgmental environment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-wrap">
+    <div class="why-left">
+      <div class="section-header" style="text-align:left; margin-bottom:32px;">
+        <span class="section-eyebrow">Why Choose Us</span>
+        <h2 class="section-title">Healthcare That <em>Truly Cares</em></h2>
+        <p class="section-sub" style="margin-left:0; margin-right:0;">We go beyond treating symptoms — we treat people with dignity, empathy, and the best in modern medicine.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-icon">🎓</div>
+          <div class="why-content">
+            <div class="why-title">Experienced, Qualified Doctors</div>
+            <p class="why-desc">Our team includes MBBS, MD, and super-specialist physicians with decades of combined clinical experience across all major disciplines.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">⚡</div>
+          <div class="why-content">
+            <div class="why-title">Same-Day Appointments</div>
+            <p class="why-desc">No long waiting periods. Book online or walk in — we prioritize your time and ensure prompt attention for every patient.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🔒</div>
+          <div class="why-content">
+            <div class="why-title">Confidential & Respectful</div>
+            <p class="why-desc">Every patient's privacy and dignity is our priority. Your records, consultations, and personal information are held with the highest care.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">💊</div>
+          <div class="why-content">
+            <div class="why-title">In-House Pharmacy</div>
+            <p class="why-desc">Convenient, affordable medicines available right at the clinic. No need to hunt for prescriptions elsewhere after your visit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-bg-card">
+        <h3>We're Open When You Need Us</h3>
+        <p>Flexible timings for working professionals, families, and seniors. Emergency support available throughout the day.</p>
+        <div class="hours-grid">
+          <div class="hour-item">
+            <div class="hour-day">Monday – Friday</div>
+            <div class="hour-time">8:00 AM – 9:00 PM</div>
+          </div>
+          <div class="hour-item">
+            <div class="hour-day">Saturday</div>
+            <div class="hour-time">8:00 AM – 6:00 PM</div>
+          </div>
+          <div class="hour-item">
+            <div class="hour-day">Sunday</div>
+            <div class="hour-time">9:00 AM – 2:00 PM</div>
+          </div>
+          <div class="hour-item">
+            <div class="hour-day">Emergency</div>
+            <div class="hour-time">Available Daily</div>
+          </div>
+        </div>
+        <div class="why-cta">
+          <a href="#appointment" class="btn-primary" style="font-size:0.88rem; padding:12px 22px;">📞 Call Us Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="team-bg">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Meet Our Doctors</span>
+    <h2 class="section-title">Expert Hands, <em>Caring Hearts</em></h2>
+    <p class="section-sub">A dedicated team of qualified specialists committed to your wellbeing at every stage of life.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">👩‍⚕️</div>
+      <div class="team-info">
+        <div class="team-name">Dr. Aisha Sharma</div>
+        <div class="team-spec">General Physician</div>
+        <div class="team-qual">MBBS, MD (Internal Medicine) · 18 yrs</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-info">
+        <div class="team-name">Dr. Rajiv Mehta</div>
+        <div class="team-spec">Cardiologist</div>
+        <div class="team-qual">MBBS, DM (Cardiology) · 14 yrs</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👩‍⚕️</div>
+      <div class="team-info">
+        <div class="team-name">Dr. Priya Nair</div>
+        <div class="team-spec">Paediatrician</div>
+        <div class="team-qual">MBBS, MD (Paediatrics) · 11 yrs</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-info">
+        <div class="team-name">Dr. Sameer Qureshi</div>
+        <div class="team-spec">Dental Surgeon</div>
+        <div class="team-qual">BDS, MDS (Orthodontics) · 9 yrs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Patient Stories</span>
+    <h2 class="section-title">What Our Patients <em>Say</em></h2>
+    <p class="section-sub">Real experiences from the families who trust us with their health.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <p class="test-text">The doctors took the time to truly listen. I never felt rushed. The diagnosis was accurate and the follow-up was excellent. Best clinic I've visited.</p>
+      <div class="test-author">
+        <div class="test-ava">👩</div>
+        <div>
+          <div class="test-name">Sunita Verma</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <p class="test-text">Brought my son in for a fever and the paediatric team was incredibly gentle and reassuring. The results came back quickly and treatment worked perfectly.</p>
+      <div class="test-author">
+        <div class="test-ava">👨</div>
+        <div>
+          <div class="test-name">Arjun Patel</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <p class="test-text">Clean, calm environment, well-organized staff, and the doctor was brilliant. Got a same-day appointment and was in and out within an hour. Highly recommend.</p>
+      <div class="test-author">
+        <div class="test-ava">👩</div>
+        <div>
+          <div class="test-name">Meena Krishnan</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT & CONTACT -->
+<section id="appointment" class="appt-bg">
+  <div class="appt-wrap">
+    <div class="appt-text reveal">
+      <h2>Book Your <em>Appointment</em> Today</h2>
+      <p>Whether it's a routine check-up or an urgent concern, we're ready to help. Reach out and let us take care of the rest.</p>
+      <div class="appt-contact">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+91 98XXX XXXXX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">123, Civil Lines, Near [Landmark], Prayagraj, UP</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">info@lifecareclinic.in</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Today's Hours</div>
+            <div class="contact-val">8:00 AM – 9:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="appt-form reveal">
+      <h3>Request an Appointment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <select>
+          <option value="">Select a department</option>
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Paediatrics</option>
+          <option>Dental Services</option>
+          <option>Diagnostics / Lab</option>
+          <option>Mental Wellness</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date"/>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Briefly describe your concern..."></textarea>
+      </div>
+      <button class="form-submit">Confirm Appointment Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:white;">
+        <div class="logo-icon">L</div>
+        LifeCare Clinic
+      </a>
+      <p class="footer-tagline">Compassionate, expert healthcare for every member of your family.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">General Medicine</a></li>
+        <li><a href="#services">Cardiology</a></li>
+        <li><a href="#services">Paediatrics</a></li>
+        <li><a href="#services">Dental</a></li>
+        <li><a href="#services">Diagnostics</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#team">Our Doctors</a></li>
+        <li><a href="#testimonials">Patient Reviews</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">+91 98XXX XXXXX</a></li>
+        <li><a href="#">info@lifecareclinic.in</a></li>
+        <li><a href="#">Civil Lines, Prayagraj</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-note">© 2025 LifeCare Clinic. All rights reserved. · Template for demonstration purposes.</span>
+    <span class="footer-note">Built for Google discoverability & patient trust.</span>
+  </div>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.10 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
